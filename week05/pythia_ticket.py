@@ -11,6 +11,8 @@ from pydantic import BaseModel, Field, ValidationError
 load_dotenv(find_dotenv("settings.env"))
 load_dotenv(override=True)
 from litellm import completion, completion_cost
+import litellm
+litellm.suppress_debug_info = True
 
 class Ticket(BaseModel):
     category: Literal["παράπονο", "επιστροφή", "τεχνικό πρόβλημα", "τιμολόγηση", "άλλο"] = Field(description="Η κατηγορία του αιτήματος")
