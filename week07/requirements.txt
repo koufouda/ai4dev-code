@@ -1,0 +1,11 @@
+litellm
+python-dotenv
+tenacity
+pydantic
+fastapi
+uvicorn
+python-multipart
+chromadb
+pymupdf==2.2
+python-docx
+rank-bm25

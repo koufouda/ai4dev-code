@@ -1,0 +1,20 @@
+no_rag.py · Εβδομάδα 7
+========================================
+
+ΤΙ ΚΑΝΕΙ
+Διάλεξη 13, άνοιγμα: η Πυθία χωρίς έγγραφα. Τι απαντά για πράγματα που ξέρει μόνο το e-shop;
+Η Πυθία χωρίς έγγραφα
+
+ΠΩΣ ΤΟ ΤΡΕΧΕΤΕ
+Στο PyCharm, project week07 (File → Recent Projects → week07) → Terminal (Alt+F12).
+Η γραμμή ξεκινά με (.venv): το PyCharm ενεργοποιεί μόνο του το περιβάλλον της εβδομάδας.
+Το στήσιμο του project (μία φορά): README, ενότητα 2.
+
+Μετά:
+  python no_rag.py
+  python no_rag.py "Τι σημαίνει το σφάλμα E05 στη ΜΠ-001;"
+  python no_rag.py --model ollama_chat/gemma3:4b
+
+ΤΙ ΧΡΕΙΑΖΕΤΑΙ
+- Κλειδί Anthropic στο αρχείο .env (C:\ai4dev\.env ή ~/ai4dev/.env). Δείτε το README, ενότητα «Κλειδιά».
+- Το Ollama ανοιχτό, για τοπικά μοντέλα ή embeddings (ollama list για έλεγχο).

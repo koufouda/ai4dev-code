@@ -1,0 +1,64 @@
+ΕΒΔΟΜΑΔΑ 7 · Εντολές για αντιγραφή-επικόλληση
+Όλες τρέχουν στο Terminal του PyCharm, στο project week07 (C:\ai4dev\week07, με το δικό του .venv).
+
+=== Μία φορά (εγκατάσταση) ===
+(PyCharm: File → Open → C:\ai4dev\week07 → Trust Project → Create a virtual environment using requirements.txt)
+
+=== Πριν από κάθε διάλεξη ===
+python check.py
+python ingest.py
+
+=== Διάλεξη 13 ===
+# Διαφάνεια 6
+python no_rag.py
+# Διαφάνεια 15
+python read_doc.py docs/MP-001_Egxeiridio.pdf
+# Διαφάνεια 19
+python clean_demo.py
+# Διαφάνεια 20
+python read_doc.py docs/Oroi_Polisis.docx
+# Διαφάνεια 24
+python chunk_demo.py --naive
+# Διαφάνεια 26
+python chunk_demo.py
+python chunk_demo.py --size 400
+python chunk_demo.py --file docs/Oroi_Polisis.docx
+# Διαφάνεια 31
+python ingest.py
+# Διαφάνεια 34
+python ask.py "Πόσους μήνες εγγύηση έχει η ΜΠ-001 και τι δεν καλύπτει;" --show
+# Διαφάνεια 35
+python ask.py "Πόσο κοστίζει η ΜΠ-001;" --show
+# Διαφάνεια 40 (server σε δικό του terminal, Ctrl+C για τέλος)
+uvicorn app_rag:app --reload
+# browser: http://127.0.0.1:8000/docs -> POST /upload -> Try it out -> Choose File
+# POST /ask:
+{"question": "Σε πόσες δόσεις μπορώ να πάρω μηχανή των 400 ευρώ;"}
+
+=== Διάλεξη 14 ===
+# Διαφάνεια 3
+python compare.py "Τι σημαίνει το E05;"
+# Διαφάνεια 10
+python eval_retrieval.py --method vector
+# Διαφάνεια 16
+python bm25_demo.py "ΕΓΓΥΗΣΗ μηχανης"
+python bm25_demo.py E05
+# Διαφάνεια 18
+python eval_retrieval.py --method bm25
+python eval_retrieval.py --method bm25 --no-stem
+# Διαφάνεια 23
+python eval_retrieval.py --all
+# Διαφάνεια 24: νέα δοκιμή στο rag_cases.json
+{"question": "…", "must_contain": "…", "source": "…"}
+# Διαφάνεια 30
+python rerank_demo.py "Μπορώ να επιστρέψω καφέ που άνοιξα;"
+# Διαφάνεια 32
+python eval_retrieval.py --rerank
+# Διαφάνεια 35
+python eval_retrieval.py --size 300
+python eval_retrieval.py --size 800
+python eval_retrieval.py --size 1500
+# Διαφάνεια 39
+python ask.py "Η οθόνη γράφει E05, τι κάνω;" --method vector --show
+python ask.py "Η οθόνη γράφει E05, τι κάνω;" --method hybrid --rerank --show
+python ask.py --method hybrid --rerank
